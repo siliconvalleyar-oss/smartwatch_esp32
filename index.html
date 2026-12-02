@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050806" />
+  <meta name="description" content="NWatch ESP32-C6: nạp ROM bằng trình duyệt, giao diện OLED và thông báo iPhone ANCS." />
+  <title>NWatch C6 — Web Installer</title>
+  <link rel="stylesheet" href="styles.css?v=6.7.2" />
+  <script type="module" src="https://unpkg.com/esp-web-tools@10.4.0/dist/web/install-button.js?module"></script>
+  <script src="app.js?v=6.7.2" defer></script>
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="NWatch C6"><span class="brand-mark">N</span><span>NWATCH<span class="brand-cursor">_</span></span></a>
+    <nav data-i18n-aria="nav" aria-label="Điều hướng chính"><a href="#install" data-i18n="navInstall">Cài ROM</a><a href="#wiring" data-i18n="navWiring">Kết nối</a></nav>
+    <div class="header-actions"><button type="button" class="language-toggle" id="language-toggle" aria-label="Chuyển sang tiếng Anh">VI / EN</button><a class="github-link" href="https://github.com/huyvector/nwatch-esp32c6" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+  </header>
+  <main id="top">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="heroEyebrow"><span></span> PHẦN CỨNG MỞ / CỘNG ĐỒNG</p>
+        <h1 data-i18n="heroTitle">Một chiếc NWatch.<br /><em>Một cú nhấp.</em></h1>
+        <p class="hero-lead" data-i18n="heroLead">Cài NWatch lên ESP32-C6 Super Mini ngay trong trình duyệt. Giao diện OLED, mặt đồng hồ động, RTC DS3231 và thông báo iPhone qua Bluetooth LE.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#install" data-i18n="heroAction">Cài firmware <span>→</span></a></div>
+        <ul class="spec-strip" data-i18n-aria="specs" aria-label="Thông số chính">
+          <li><strong>ESP32-C6</strong><span>Super Mini</span></li><li><strong>SH1106</strong><span>OLED 1.3″</span></li>
+          <li><strong>DS3231</strong><span data-i18n="rtcLabel">Đồng hồ thời gian thực</span></li><li><strong>NimBLE</strong><span>iPhone ANCS</span></li>
+        </ul>
+      </div>
+      <div class="watch-stage" data-i18n-aria="watchPreview" aria-label="Mô phỏng đồng hồ NWatch">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="watch"><div class="strap strap-top"><i></i><i></i><i></i><i></i></div>
+          <div class="watch-body"><div class="screen-grid"></div><div class="screen-top"><span>THU 06</span><span>BLE ●</span></div>
+            <div class="time"><span>10</span><b>:</b><span>28</span></div><div class="screen-bottom"><span>N/WATCH C6</span><span class="battery"><i></i></span></div><div class="scanline"></div>
+          </div><div class="strap strap-bottom"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <p class="stage-caption" data-i18n="previewCaption"><span>●</span> MÔ PHỎNG OLED / 128 × 64</p>
+      </div>
+    </section>
+    <section class="install-section" id="install"><div class="wrap install-grid">
+      <div class="section-intro">
+        <p class="eyebrow" data-i18n="installEyebrow"><span></span> NẠP ROM TRỰC TUYẾN</p>
+        <h2 data-i18n="installTitle">Kết nối USB.<br />Nạp ngay trên web.</h2>
+        <p data-i18n="installLead">Dùng Chrome hoặc Edge trên máy tính và cáp USB truyền dữ liệu. Bản 6.7.2 giữ giao diện hiện tại, Bluetooth native NimBLE và tăng thời gian giữ nút Back lên 400 ms.</p>
+        <div class="browser-note" id="browser-note" role="status"><span class="status-dot"></span><span id="browser-message">Đang kiểm tra Web Serial…</span></div>
+      </div>
+      <div class="installer-card">
+        <div class="card-head"><div><p data-i18n="releaseLabel">PHIÊN BẢN MỚI NHẤT</p><h3>NWatch C6 · 6.7.2</h3></div><span class="verified">NATIVE BLE</span></div>
+        <div class="firmware-meta"><div><span data-i18n="targetLabel">Thiết bị</span><strong>ESP32-C6</strong></div><div><span>Flash</span><strong>4 MB · DIO</strong></div><div><span data-i18n="backLabel">Giữ để Back</span><strong>GPIO20 · 400 ms</strong></div></div>
+        <ol class="steps">
+          <li><span>01</span><p data-i18n="step1"><strong>Kết nối thiết bị</strong>Đóng Serial Monitor rồi cắm ESP32-C6 bằng cáp USB data.</p></li>
+          <li><span>02</span><p data-i18n="step2"><strong>Chọn cổng USB</strong>Nhấn nút bên dưới và chọn cổng USB/JTAG hoặc ESP32.</p></li>
+          <li><span>03</span><p data-i18n="step3"><strong>Cài đặt NWatch</strong>Không chọn “Erase device” để giữ cài đặt/ghép đôi. Chờ xác minh hoàn tất rồi nhấn RESET một lần.</p></li>
+        </ol>
+        <esp-web-install-button manifest="manifest.json?v=6.7.2">
+          <button class="flash-button" slot="activate"><span class="flash-icon" aria-hidden="true">⌁</span><span data-i18n="flashAction">KẾT NỐI &amp; CÀI ROM</span><span class="arrow" aria-hidden="true">→</span></button>
+          <div class="unsupported" slot="unsupported" data-i18n="unsupported">Trình duyệt chưa hỗ trợ Web Serial. Hãy dùng Chrome hoặc Edge trên máy tính.</div>
+          <div class="unsupported" slot="not-allowed" data-i18n="httpsRequired">Web Serial cần HTTPS. Hãy mở trang GitHub Pages thay vì mở file trực tiếp.</div>
+        </esp-web-install-button>
+        <p class="source-download"><a href="downloads/nwatch-esp32c6-stage6.7.2-source.zip" download data-i18n="sourceDownload">Tải sourcecode ↓</a></p>
+        <p class="install-safety" data-i18n="preserveNote">Nạp từng phần, tránh ghi đè NVS. Bỏ chọn “Erase device” để giữ cài đặt và ghép đôi từ bản 6.7 / 6.7.1.</p>
+        <details><summary data-i18n="helpTitle">Không tìm thấy thiết bị?</summary><p data-i18n="helpBody">Đóng Serial Monitor. Giữ BOOT, nhấn rồi thả RESET, thả BOOT và thử kết nối lại.</p></details>
+        <details><summary data-i18n="pairTitle">Kết nối iPhone lần đầu</summary><p data-i18n="pairBody">Ghép đôi NWatch C6 rồi bật Chia sẻ thông báo hệ thống. Nếu chuyển từ ROM Bluedroid cũ, quên thiết bị trên iPhone và Reset Pairing trên đồng hồ một lần. Màn hình có thể tạm tắt tối đa 20 giây trong lúc ghép đôi/tìm dịch vụ; nhấn nút bất kỳ để bật lại.</p></details>
+      </div>
+    </div></section>
+    <section class="wiring-section" id="wiring"><div class="wrap wiring-grid">
+      <div><p class="eyebrow" data-i18n="wiringEyebrow"><span></span> SƠ ĐỒ CHÂN</p><h2 data-i18n="wiringTitle">Kết nối hiện tại.</h2><p class="wiring-copy" data-i18n="wiringLead">OLED và DS3231 dùng chung bus I²C. Cấp 3V3 cho module tương thích và nối chung GND. Các nút nối GPIO xuống GND.</p></div>
+      <div class="pin-table" role="table" data-i18n-aria="pinTable" aria-label="Bảng chân GPIO">
+        <div class="pin-row pin-header" role="row"><span data-i18n="signalLabel">Tín hiệu</span><span>GPIO</span><span data-i18n="deviceLabel">Thiết bị</span></div>
+        <div class="pin-row" role="row"><span>SDA</span><strong>GPIO 0</strong><span>OLED + DS3231</span></div><div class="pin-row" role="row"><span>SCL</span><strong>GPIO 1</strong><span>OLED + DS3231</span></div>
+        <div class="pin-row" role="row"><span>UP</span><strong>GPIO 10</strong><span data-i18n="upLabel">Nút lên</span></div><div class="pin-row" role="row"><span>SELECT</span><strong>GPIO 20</strong><span data-i18n="selectLabel">Nút giữa / Back 400 ms</span></div><div class="pin-row" role="row"><span>DOWN</span><strong>GPIO 21</strong><span data-i18n="downLabel">Nút xuống</span></div>
+      </div>
+    </div></section>
+    <section class="credits wrap"><p>ORIGINAL N|WATCH</p><h2 data-i18n="creditsTitle">Tiếp nối ý tưởng mở.</h2><p data-i18n="creditsBody">Dự án gốc bởi <a href="https://github.com/ZakKemble/NWatch" target="_blank" rel="noreferrer">Zak Kemble</a>. Phiên bản ESP32-C6 được rebuild và mở rộng bởi <strong>Huy Vector</strong>.</p></section>
+  </main>
+  <footer><div class="wrap footer-inner"><a class="brand" href="#top"><span class="brand-mark">N</span><span>NWATCH_</span></a><p data-i18n="footerLabel">BẢN DỰNG CỘNG ĐỒNG ESP32-C6 · 2026</p><a href="#install" data-i18n="flashAgain">NẠP ROM ↑</a></div></footer>
+</body>
+</html>

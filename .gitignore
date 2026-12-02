@@ -1,0 +1,23 @@
+# Binary firmware files
+*.bin
+
+# PlatformIO build artifacts
+.env
+.build*
+ESPPROG
+*.hex
+*.eep
+
+# IDE files
+.idea/
+.vscode/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# ESP Web Tools
+node_modules/
